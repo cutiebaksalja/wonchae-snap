@@ -70,7 +70,7 @@ body {
   }
 }
 
-/* Navigation */
+/* Main Navigation */
 nav button {
   color: var(--ink-muted);
   font-weight: 500;
@@ -104,7 +104,45 @@ nav button:hover {
   color: var(--ink-sub);
 }
 
-/* Logo Tint: 차분한 웜 차콜 톤으로 보정 */
+/* Sub-option Toggle inside Picnic Card */
+.option-switcher {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  background: var(--cloud-dancer);
+  padding: 4px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+}
+
+.option-btn {
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  transition: all 0.2s ease;
+  text-align: center;
+}
+
+.option-btn.active {
+  background: var(--surface);
+  color: var(--ink);
+  font-weight: 700;
+  box-shadow: 0 1px 4px rgba(36, 35, 32, 0.06);
+}
+
+.picnic-panel {
+  display: none;
+}
+
+.picnic-panel.active {
+  display: block;
+  animation: fadeIn 0.25s ease;
+}
+
+/* Logo Tint */
 .logo-tint {
   filter: grayscale(100%) contrast(115%) brightness(35%);
 }
@@ -338,9 +376,9 @@ nav button:hover {
     </div>
 
     <p class="text-[10px] uppercase tracking-[0.34em] font-medium text-[var(--ink-muted)]">
-      KIDS & FAMILY PHOTOGRAPHY
+      KIDS & FAMILY PHOTOGRAPHY · ULSAN
     </p>
-    
+
     <div class="mt-4 text-center">
       <p class="text-[12px] tracking-[0.28em] text-[var(--ink-sub)]">
         <span class="serif-kr font-semibold text-[var(--ink)]">元</span> 본래의 &nbsp;·&nbsp;
@@ -349,15 +387,6 @@ nav button:hover {
       <p class="serif-kr text-[15px] mt-2.5 font-normal text-[var(--ink)] tracking-tight">
         본래의 색을 기록합니다
       </p>
-    </div>
-  </div>
-
-  <!-- Quick Summary -->
-  <div class="px-5 py-4 bg-[var(--surface)] border-b border-[var(--line)]">
-    <div class="grid grid-cols-3 gap-2 text-center text-[11.5px] font-medium text-[var(--ink-sub)]">
-      <div class="mini-card py-2.5">울산 전 지역 촬영</div>
-      <div class="mini-card py-2.5">원본 전체 제공</div>
-      <div class="mini-card py-2.5">평일 2만원 할인</div>
     </div>
   </div>
 
@@ -375,49 +404,7 @@ nav button:hover {
     <!-- Product -->
     <div id="product" class="tab-content active space-y-4">
 
-      <!-- 01-1 Mini -->
-      <div class="soft-card p-5 border-[var(--ink)]/25">
-        <div class="product-header">
-          <h2 class="serif-en text-[20px] font-semibold text-[var(--ink)]">
-            01-1. Picnic with Wonchae <span class="text-[14px] font-sans font-semibold text-[var(--ink-sub)]">[Mini]</span>
-          </h2>
-          <span class="product-badge">LIGHT</span>
-        </div>
-
-        <p class="text-[12.5px] text-[var(--ink-muted)] font-medium mb-3">
-          소풍 스냅 · 야외 30분
-        </p>
-
-        <p class="text-[13px] leading-[1.65] text-[var(--ink-sub)] mb-4">
-          원채스냅의 색감을 먼저 경험해보고 싶으신 분,<br>
-          매 시즌 아이의 성장을 가볍게 기록해주고 싶은 분들께 추천드립니다.
-        </p>
-
-        <div class="mini-card p-4 text-[12px] space-y-1.5">
-          <p><span class="font-semibold text-[var(--ink)] mr-2">대상</span> 아이 단독 촬영 (1인 기준)</p>
-          <p><span class="font-semibold text-[var(--ink)] mr-2">제공</span> 보정본 5장</p>
-          <p><span class="font-semibold text-[var(--ink)] mr-2">포함</span> 기본 피크닉 소품</p>
-          <p class="price-line">70,000원</p>
-        </div>
-
-        <div class="mt-3.5 p-4 rounded-[10px] bg-[var(--cloud-dancer)] border border-[var(--line)] text-[12px] leading-[1.65] text-[var(--ink-sub)] space-y-2">
-          <p class="font-semibold text-[var(--ink)]">Mini 상품 안내</p>
-          <p>
-            본 <strong>[Mini]</strong> 상품은 원채스냅의 유일한 <strong class="text-[var(--ink)] underline decoration-[var(--line)] underline-offset-4">원본 미제공</strong> 상품입니다. (타 상품은 원본 전체 기본 제공)
-          </p>
-          <p class="font-semibold text-[var(--ink)]">
-            • 촬영 원본 전체 추가 시 50,000원 별도
-          </p>
-          <div class="pt-2 mt-2 border-t border-[var(--line)] text-[11.5px]">
-            <p>
-              30분 동안 진행되는 촬영으로 아이들의 적응 시간과 완성도를 고려하여
-              <strong class="text-[var(--ink)]">최대 2인까지만 촬영 가능합니다. (인원 추가금 1인당 20,000원)</strong>
-            </p>
-          </div>
-        </div>
-      </div>
-
-      <!-- 01 Picnic -->
+      <!-- 01 Picnic (Standard & Mini 통합) -->
       <div class="soft-card p-5">
         <div class="product-header">
           <h2 class="serif-en text-[20px] font-semibold text-[var(--ink)]">
@@ -426,22 +413,59 @@ nav button:hover {
           <span class="product-badge">KIDS ONLY</span>
         </div>
 
-        <p class="text-[12.5px] text-[var(--ink-muted)] font-medium mb-3">
-          소풍 스냅 · 야외 50분
+        <p class="text-[12.5px] text-[var(--ink-muted)] font-medium mb-3.5">
+          아이 전용 야외 소풍 스냅 · 옵션 선택
         </p>
 
-        <p class="text-[13px] leading-[1.65] text-[var(--ink-sub)] mb-4">
-          원채스냅만의 시그니처로, 소풍 형태로 진행되는 아이 전용 촬영입니다.
-          아이가 공간에 적응하며 자연스럽게 웃고 움직이는 순간을 담습니다.
-        </p>
-
-        <div class="mini-card p-4 text-[12px] space-y-1.5">
-          <p><span class="font-semibold text-[var(--ink)] mr-2">대상</span> 아이 단독 촬영 (1인 기준)</p>
-          <p><span class="font-semibold text-[var(--ink)] mr-2">제공</span> 원본 전체 제공 + 보정본 10장</p>
-          <p><span class="font-semibold text-[var(--ink)] mr-2">포함</span> 기본 피크닉 소품</p>
-          <p class="price-line">150,000원</p>
+        <!-- 옵션 분류 토글 -->
+        <div class="option-switcher" role="tablist" aria-label="Picnic 상품 옵션 선택">
+          <button type="button" id="opt-btn-standard" class="option-btn active" onclick="selectPicnicOption('standard')">
+            Standard · 50분
+          </button>
+          <button type="button" id="opt-btn-mini" class="option-btn" onclick="selectPicnicOption('mini')">
+            Mini · 30분
+          </button>
         </div>
 
+        <!-- Option 1: Standard -->
+        <div id="picnic-panel-standard" class="picnic-panel active">
+          <p class="text-[13px] leading-[1.65] text-[var(--ink-sub)] mb-4">
+            원채스냅만의 시그니처로, 소풍 형태로 진행되는 아이 전용 촬영입니다.
+            아이가 공간에 적응하며 자연스럽게 웃고 움직이는 순간을 여유 있게 담습니다.
+          </p>
+
+          <div class="mini-card p-4 text-[12px] space-y-1.5">
+            <p><span class="font-semibold text-[var(--ink)] mr-2">시간</span> 야외 50분</p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">대상</span> 아이 단독 촬영 (1인 기준)</p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">제공</span> 원본 전체 제공 + 보정본 10장</p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">포함</span> 기본 피크닉 소품</p>
+            <p class="price-line">150,000원</p>
+          </div>
+        </div>
+
+        <!-- Option 2: Mini -->
+        <div id="picnic-panel-mini" class="picnic-panel">
+          <p class="text-[13px] leading-[1.65] text-[var(--ink-sub)] mb-4">
+            원채스냅의 색감을 먼저 경험해보고 싶으신 분,<br>
+            매 시즌 아이의 성장을 가볍게 기록해주고 싶은 분들께 추천드립니다.
+          </p>
+
+          <div class="mini-card p-4 text-[12px] space-y-1.5">
+            <p><span class="font-semibold text-[var(--ink)] mr-2">시간</span> 야외 30분</p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">대상</span> 아이 단독 촬영 (1인 기준, 최대 2인)</p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">제공</span> 보정본 5장 <span class="text-[var(--ink-muted)]">(원본 미제공)</span></p>
+            <p><span class="font-semibold text-[var(--ink)] mr-2">포함</span> 기본 피크닉 소품</p>
+            <p class="price-line">70,000원</p>
+          </div>
+
+          <div class="mt-3 p-3.5 rounded-[10px] bg-[var(--cloud-dancer)] border border-[var(--line)] text-[11.5px] leading-[1.6] text-[var(--ink-sub)] space-y-1.5">
+            <p class="font-semibold text-[var(--ink)]">Mini 옵션 안내</p>
+            <p>• 원채스냅의 유일한 <strong class="text-[var(--ink)]">원본 미제공</strong> 상품입니다. (촬영 원본 전체 추가 시 50,000원 별도)</p>
+            <p>• 짧은 진행 시간과 완성도를 위해 <strong class="text-[var(--ink)]">최대 2인까지만 촬영 가능</strong>합니다. (인원 추가금 1인당 20,000원)</p>
+          </div>
+        </div>
+
+        <!-- 공통 포트폴리오 슬라이더 -->
         <div class="portfolio-slider-wrap">
           <button class="slider-arrow left" onclick="scrollSlider(this, -1)" aria-label="이전 사진">‹</button>
           <div class="portfolio-slider" data-gallery="picnic">
@@ -506,6 +530,16 @@ nav button:hover {
           <p><span class="font-semibold text-[var(--ink)] mr-2">대상</span> 만삭 스냅 촬영을 원하는 예비 부모</p>
           <p><span class="font-semibold text-[var(--ink)] mr-2">제공</span> 원본 전체 제공 + 보정본 15장</p>
           <p class="price-line">190,000원</p>
+        </div>
+
+        <div class="portfolio-slider-wrap">
+          <button class="slider-arrow left" onclick="scrollSlider(this, -1)" aria-label="이전 사진">‹</button>
+          <div class="portfolio-slider" data-gallery="maternity">
+            <img src="maternity1.jpg" alt="Maternity with Wonchae portfolio 1" onclick="openLightbox('maternity', 0)">
+            <img src="maternity2.jpg" alt="Maternity with Wonchae portfolio 2" onclick="openLightbox('maternity', 1)">
+            <img src="maternity3.jpg" alt="Maternity with Wonchae portfolio 3" onclick="openLightbox('maternity', 2)">
+          </div>
+          <button class="slider-arrow right" onclick="scrollSlider(this, 1)" aria-label="다음 사진">›</button>
         </div>
       </div>
 
@@ -597,7 +631,7 @@ nav button:hover {
             <div class="my-2.5 border-t border-[var(--line)]"></div>
             <p>
               • 평일 촬영 예약 시 <strong class="text-[var(--ink)]">20,000원 할인 적용</strong>
-              <span class="block text-[11.5px] text-[var(--ink-muted)] mt-0.5">※ 주말 및 공휴일 제외 / Mini 상품 제외</span>
+              <span class="block text-[11.5px] text-[var(--ink-muted)] mt-0.5">※ 주말 및 공휴일 제외 / Mini 옵션 제외</span>
             </p>
           </div>
         </div>
@@ -640,8 +674,7 @@ nav button:hover {
         <div>
           <h3 class="font-bold text-[14.5px] text-[var(--ink)] mb-2">Time Guide</h3>
           <div class="text-[12.5px] text-[var(--ink-sub)] leading-[1.75] space-y-0.5">
-            <p>• 아이 야외스냅 - 미니 : 약 30분</p>
-            <p>• 아이 야외스냅 : 약 50분</p>
+            <p>• 아이 야외스냅 (Mini / Standard) : 약 30분 / 50분</p>
             <p>• 가족 야외스냅 : 약 60분</p>
             <p>• 만삭 야외스냅 : 약 50분</p>
             <p>• 홈스냅 : 약 60분</p>
@@ -814,6 +847,7 @@ nav button:hover {
 const galleries = {
   picnic: ['picnic1.jpg', 'picnic2.jpg', 'picnic3.jpg', 'picnic4.jpg', 'picnic5.jpg', 'picnic6.jpg'],
   walk: ['walk1.jpg', 'walk2.jpg', 'walk3.jpg'],
+  maternity: ['maternity1.jpg', 'maternity2.jpg', 'maternity3.jpg'],
   home: ['home1.jpg', 'home2.jpg', 'home3.jpg', 'home4.jpg', 'home5.jpg'],
   baby: ['baby1.jpg', 'baby2.jpg', 'baby3.jpg', 'baby4.jpg', 'baby5.jpg', 'baby6.jpg']
 };
@@ -826,6 +860,13 @@ function showTab(tabId) {
   document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('nav-active'));
   document.getElementById(tabId).classList.add('active');
   document.getElementById('btn-' + tabId).classList.add('nav-active');
+}
+
+function selectPicnicOption(option) {
+  document.querySelectorAll('.picnic-panel').forEach(panel => panel.classList.remove('active'));
+  document.querySelectorAll('.option-btn').forEach(btn => btn.classList.remove('active'));
+  document.getElementById('picnic-panel-' + option).classList.add('active');
+  document.getElementById('opt-btn-' + option).classList.add('active');
 }
 
 function handleLogoError(img) {
